@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\begin{document}
+\begin{center}
+    \scalebox{1.3}{\textbf{Economics 880 -- Midterm Project, Part 1}}\\
+    Aaron Banks \& Arthur Rodrigues
+\end{center}
+
+\section*{Question 1}
+
+Let $y_i=\log s_i=(i-4)h$ where $h=(1-\theta)\log 5$. Since
+$y^{\prime}\mid y_i\sim N(\rho y_i,\sigma_\varepsilon^2)$, for $j=2,\ldots,6$ we have
+\[
+    F_{ij}=\Phi\left(\frac{y_j+h/2-\rho y_i}{\sigma_\varepsilon}\right)
+    -\Phi\left(\frac{y_j-h/2-\rho y_i}{\sigma_\varepsilon}\right).
+\]
+Assigning the tails to the first and last states and solving
+$F^\top\nu=\nu$ subject to $\sum_i\nu_i=1$, we obtain
+\[
+\small F\simeq
+\begin{bmatrix}
+.7393&.2586&.0022&0&0&0&0\\
+.0786&.7084&.2117&.0013&0&0&0\\
+.0003&.1036&.7253&.1701&.0008&0&0\\
+0&.0005&.1340&.7310&.1340&.0005&0\\
+0&0&.0008&.1701&.7253&.1036&.0003\\
+0&0&0&.0013&.2117&.7084&.0786\\
+0&0&0&0&.0022&.2586&.7393
+\end{bmatrix},
+\]
+\[
+    \nu^\top\simeq(.0326,.1075,.2201,.2795,.2201,.1075,.0326).
+\]
+By symmetry, $\mathbb{E}_\nu[y]=0$. Hence the standard deviation and
+first order autocorrelation of log productivity are
+\[
+    \left(\sum_i\nu_i y_i^2\right)^{1/2}=.7960,\qquad
+    \frac{\sum_{i,j}\nu_i F_{ij}y_i y_j}{\sum_i\nu_i y_i^2}=.9260.
+\]
+For the AR(1), the mean is zero, the standard deviation is
+$\sigma_\varepsilon/\sqrt{1-\rho^2}=.7130$ and the autocorrelation is
+$.93$. Thus, the approximation preserves the mean and nearly preserves
+persistence, though it overstates the standard deviation by about 12\%.
+
+\section*{Question 2}
+
+As in PS3, $n_i=(\theta p s_i)^{1/(1-\theta)}$ and
+$\pi_i=(1/\theta-1)n_i-pc_f$. Let $z_i=\beta(FW)_i$. Without shocks,
+$W_i=\pi_i+\max\{0,z_i\}$ and the firm exits if $z_i<0$. With shocks,
+\[
+    W_i=\pi_i+\frac{\gamma+\log(1+\exp(\alpha z_i))}{\alpha},
+    \qquad x_i^{\prime}=\frac{1}{1+\exp(\alpha z_i)},
+\]
+where $\gamma$ is Euler's constant. We bisect on $p\in[.5,20]$ to solve
+$\nu^\top W/p=c_e$. Let $T=F^\top\operatorname{diag}(1-x^{\prime})$.
+Since $\mu=T(\mu+M\nu)$, the incumbent distribution per unit of
+entry is $\bar\mu=(I-T)^{-1}T\nu$. Labor market clearing implies
+\[
+    M^*=\frac{1}{A(\bar\mu+\nu)^\top(n+\pi)},\qquad \mu^*=M^*\bar\mu.
+\]
+
+\newpage
+\noindent At $(c_e,c_f,A)=(5,10,1/200)$ we obtain the following.
+We order the states by productivity. Zeros in the tables include
+values which round to zero.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+&$p^*$&$M^*$&$L^d$&Exit rate&Mean size&$Q$\\
+\midrule
+No shocks&2.3253&.86539&153.458&.5059&89.707&18.561\\
+$\alpha=1$&2.2998&.86526&154.520&.4802&85.759&17.051\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{crrrrrr}
+\toprule
+&\multicolumn{3}{c}{No shocks}&\multicolumn{3}{c}{$\alpha=1$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$i$&$\mu_i^*$&$\pi_i$&$x_i^{\prime}$&$\mu_i^*$&$\pi_i$&$x_i^{\prime}$\\
+\midrule
+1&0&-23.239&1&0&-22.985&1\\
+2&0&-23.185&1&0&-22.932&1\\
+3&0&-22.913&1&.00004&-22.669&1\\
+4&.00075&-21.556&1&.01030&-21.352&1\\
+5&.12053&-14.767&1&.16687&-14.768&.8434\\
+6&.47332&19.176&0&.50044&18.152&0\\
+7&.25067&188.893&0&.25888&182.752&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The shocks raise the expected value of entry at the old price. Free
+entry therefore implies a lower price. This lowers employment at each
+$s_i$, though it also lowers the fixed cost in wage units. Hence,
+profits increase slightly at the bottom and fall at the top.
+
+The difference in exit decisions is concentrated in state 5. Without
+shocks all such firms exit. With shocks about 16\% stay, so there are
+more incumbents even though $M^*$ hardly changes. This accounts for
+the increase in aggregate employment despite the fall in mean size.
+Selection is weaker and average incumbent $Q$ falls. At the PS3 value
+of $A$, $L^d$ exceeds one. We only interpret it as an employment
+probability once we estimate $A$ below.
+
+\begin{center}
+    \includegraphics[width=.78\linewidth,height=2.45in,keepaspectratio]{../output/exit.pdf}\\
+    {\small Five-year exit rate holding $c_e=10$.}
+\end{center}
+Without shocks, changing $c_f$ leaves the exit rate unchanged until
+another state exits. On our grid the rate jumps from .0618 to .1852
+near $c_f=1.75$ and to .5059 near $14.85$. With shocks the exit
+probability in the marginal state varies continuously.
+
+\newpage
+\section*{Question 3}
+
+We minimize the sum of squared percentage deviations using Nelder--Mead
+from the 18 combinations of $\{3,15,32\}\times\{2,8,17\}\times\{.8,1.8\}$
+for $(c_e,c_f,A)$. We assign $J=10^{10}$ to infeasible guesses.
+The last column counts searches ending within $10^{-9}$ of the lowest
+$J$ for each specification.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+&$\hat c_e$&$\hat c_f$&$\hat A$&Exit rate&$J$&Starts\\
+\midrule
+No shocks&1.2119&9.8885&1.3476&.5059&.13487&9/18\\
+$\alpha=1$&5.1351&7.9049&1.2873&.3700&$<10^{-15}$&17/18\\
+$\alpha=4$&5.1061&7.6508&1.2788&.3700&$<10^{-15}$&9/18\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent (i) All three specifications match $L^d=.6$ and mean size $61.7$.
+Without shocks, $M$ cancels out of the exit rate and $\bar\mu$ depends
+on the costs only through the exit rule. The two rates on either side
+of .37 are .1852 and .5059. Thus the closest we get is
+$J=(.50588/.37-1)^2$. Even at this minimum the estimates differ.
+For instance, $(3.9342,7.8706,1.2788)$ gives the same fit.
+
+\medskip
+\noindent (ii) With shocks both specifications match all three moments.
+Since $\partial x_i^{\prime}/\partial z_i=-\alpha x_i^{\prime}(1-x_i^{\prime})$,
+at $\alpha=4$ the transition is steeper near indifference and flatter
+away from it. Fewer starts reach the minimum. The largest change is
+the fall in $c_f$, which offsets the smaller expected gain from the shocks.
+
+\medskip
+\noindent (iii)--(iv) At $\alpha=1$, $p^*=2.0906$, $M^*=.003598$ and
+$\hat A=1.2873$. We report the exit rule below. Free entry gives
+$\nu^\top W/(p^*c_e)=1$, whereas
+$\mu^\top W/(p^*c_e\sum_i\mu_i)=11.064$, well above 1.5.
+States 6 and 7 account for only 14\% of entrants but 66\% of incumbents.
+With persistent productivity and a common replacement cost, these
+firms have particularly high $Q$.
+
+\section*{Question 4}
+\noindent (i) Targeting .32 gives $(5.5260,7.8764,1.2893)$,
+$p^*=2.1137$, $M^*=.003112$ and $Q=9.4854$. Employment and mean
+size still match exactly.
+\begin{center}
+\begin{tabular}{crrrrrr}
+\toprule
+&\multicolumn{3}{c}{Exit target .37}&\multicolumn{3}{c}{Exit target .32}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$i$&$1000\mu_i^*$&$\pi_i$&$x_i^{\prime}$&$1000\mu_i^*$&$\pi_i$&$x_i^{\prime}$\\
+\midrule
+1&0&-16.516&1&0&-16.638&1\\
+2&0&-16.475&1&0&-16.596&1\\
+3&.0013&-16.273&1&.0017&-16.388&1\\
+4&.2762&-15.263&1&.3763&-15.346&1\\
+5&1.8262&-10.211&.3891&2.2460&-10.138&.2535\\
+6&2.7449&15.046&0&2.7648&15.904&0\\
+7&1.2779&141.334&0&1.2238&146.114&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\noindent Since the mass of producers is fixed at $.6/61.7$, stationarity
+implies $M^*=(.6/61.7)\times\text{exit rate}$. Thus fewer firms enter.
+The increase in $c_e$ raises the price required for free entry. In
+state 5 the higher price and lower $c_f$ raise the return to staying.
+More of these firms survive, reducing average incumbent $Q$. The
+higher replacement cost $p^*c_e$ also lowers $Q$ for a given firm value.
+
+\medskip
+\noindent (ii) Replacing exit with $Q$ gives $(35.1645,1.5174,1.1155)$.
+We match $(.6,61.7,1.5)$ but the five-year exit rate is only .0258.
+Exit measures the fraction of producers who leave, whereas $Q$ measures
+the value of surviving firms relative to the cost of entry. With low
+operating costs even relatively unproductive firms stay, and the high
+entry cost reduces the ratio of firm value to replacement cost.
+
+\section*{Question 5}
+In each of 1,000 replications we draw 10,000 employment indicators
+with probability .6 and independently sample 10,000 producers from the
+normalized masses $(\mu^*,M^*\nu)$. We draw exit conditional on $s_i$
+and average $Q_i$ over incumbents only. Let $\widehat\Sigma$ denote the
+sample covariance of the four moments across replications. Taking
+centered differences with step $10^{-4}$ at the Question 3 estimates gives
+\[
+ \widehat G=
+ \begin{bmatrix}
+ .00113&-.00191&-.46608\\
+ -.11293&.07771&0\\
+ 1.48076&12.05243&0
+ \end{bmatrix},\qquad
+ \widehat{\mathrm{Var}}(\hat\vartheta)
+ =(\widehat G^\top\widehat\Sigma_{abc}^{-1}\widehat G)^{-1}.
+\]
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+&$c_e$&$c_f$&$A$\\
+\midrule
+Estimate&5.13514&7.90489&1.28734\\
+Standard error&.07189&.06846&.01074\\
+\bottomrule
+\end{tabular}
+\end{center}
+The covariance already accounts for sample size. Since all three
+discrepancies are zero at the estimates, any positive definite weighting
+matrix gives the same minimum of zero at this point.
+
+\section*{Question 6}
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Weights&$\hat c_e$&$\hat c_f$&$\hat A$&$L^d$&Exit&Size&$Q$&$J$\\
+\midrule
+Percentage&29.9269&1.7236&1.1187&.6000&.0480&61.65&1.830&.806\\
+$\widehat\Sigma^{-1}$&16.4152&5.3387&1.2102&.5877&.1847&82.85&4.137&1735.31\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent (i) The largest miss is exit, about 87\% below target. At an
+exit rate of .37 the model selects incumbents so strongly that $Q=11.06$.
+Matching $Q=1.5$ instead requires very little exit. Given employment
+and mean size, the same costs govern both margins.
+
+\medskip
+\noindent (ii) With four moments and three parameters, the discrepancies
+cannot all be zero. Weighting by the fixed inverse covariance changes
+the cost of each combination of errors and hence the estimates.
+Since $J=1735.31>3.84$, we reject the overidentifying restriction at
+the 5\% level using the $\chi^2(1)$ reference distribution.
+\end{document}

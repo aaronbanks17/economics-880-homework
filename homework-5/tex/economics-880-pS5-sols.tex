@@ -1,5 +1,6 @@
 \documentclass{article}
-\input{../../tex-items/preamble.tex}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,float}
 
 \begin{document}
     \begin{center}
@@ -190,9 +191,9 @@ At the fixed prices from Question 1, we obtain
 Figure \ref{fig:assets_by_age} plots average asset
 holdings by age, conditional on survival to that age.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]
+    \includegraphics[width=0.70\textwidth]
         {../output/p2_assets_by_age.pdf}
     \caption{Mean asset holdings by age in the
     stationary distribution.}
@@ -214,7 +215,7 @@ We solve for stationary general equilibrium under six specifications,
 using the guess-and-verify algorithm. Table \ref{tab:ss_results}
 summarizes the results.
 
-\begin{table}[htbp]
+\begin{table}[!ht]
     \centering
     \scriptsize
     \setlength{\tabcolsep}{4pt}
@@ -261,17 +262,15 @@ finance retirement, while eliminating the payroll tax increases
 the incentive to work. The resulting increase in the capital-labor
 ratio raises wages and lowers the interest rate.
 
-Despite these efficiency gains, aggregate steady-state welfare
-falls by $1.6370$. This suggests that the insurance and
-redistributive benefits of Social Security outweigh its
-distortionary costs under our welfare measure. However, newborn
-welfare increases by $1.6394$, with gains for both productivity
-types. This highlights the distributional consequences of the
-reform: future generations can benefit from higher capital
-accumulation, while older generations depend more heavily on
-pension benefits. The coefficient of variation of wealth also
-falls from $1.6706$ to $1.4946$, indicating lower relative
-wealth inequality.
+Aggregate steady-state welfare falls by $1.6370$, whereas expected
+lifetime welfare at birth increases by $1.6394$, with gains for both
+productivity types. The first calculation averages remaining lifetime
+utility over all ages using a different distribution of assets in each
+steady state. The second compares agents born into the two steady
+states with zero assets. Neither calculation tells us how an agent
+alive when the reform is announced fares. We consider this question
+below. The coefficient of variation of wealth falls from $1.6706$ to
+$1.4946$, indicating lower relative wealth inequality.
 
 \subsection*{Economy Without Idiosyncratic Risk}
 
@@ -292,14 +291,6 @@ insurance against idiosyncratic income risk, although the
 change in mean productivity prevents us from isolating this
 mechanism.
 
-Importantly, these welfare comparisons concern stationary
-equilibria rather than the transition following a reform.
-In particular, they do not account for the losses of existing
-generations who have paid Social Security taxes but would
-no longer receive their expected benefits. Consequently,
-the steady-state welfare differences should not be interpreted
-as the welfare effects of an immediate reform.
-
 \subsection*{Exogenous Labor Supply}
 
 Setting $\gamma=1$ eliminates the labor-supply distortion
@@ -312,13 +303,152 @@ capital accumulation. Eliminating the program increases
 capital by $42.58\%$, while aggregate welfare falls by
 $2.7425$.
 
-Thus, even without the labor-supply distortion, Social
-Security reduces capital accumulation but improves aggregate
-stationary welfare. The results suggest that the case for
-Social Security is stronger when labor supply is exogenous,
-as its insurance and redistributive benefits are obtained
-without distorting labor supply. Newborn welfare, however,
-still increases following the reform.
+Since hours are fixed, eliminating the payroll tax no longer induces
+workers to supply more labor. We would thus expect less support for
+eliminating Social Security. We can check this directly by computing
+the fraction of agents who gain along the transition.
 
+\clearpage
+\subsection*{Transition Dynamics}
+
+Suppose the government unexpectedly eliminates Social Security at
+$t=0$. We also consider an announcement at $t=0$ that the payroll
+tax and pension benefits will be eliminated beginning in $t=21$.
+In both cases we take the initial distribution $F_0$ from the steady
+state with Social Security. In particular, $K_0$ is predetermined,
+whereas households can adjust labor supply immediately.
+
+Given a guess for $\{K_t,L_t\}_{t=0}^{T-1}$, we compute
+\[
+    r_t=\alpha(L_t/K_t)^{1-\alpha}-\delta,\qquad
+    w_t=(1-\alpha)(K_t/L_t)^\alpha,\qquad
+    b_t=\frac{\theta_t w_t L_t}{\sum_{j=J^R}^N\mu_j}.
+\]
+We set $V_T$ equal to the value function in the steady state without
+Social Security. Working backwards, we solve the problem in Question 1
+using prices at $t$ and the continuation value at age $j+1$ in period
+$t+1$. We then iterate forward from $F_0$ using the savings rules at
+each date and the newborn distribution from Question 2. We update
+each guess halfway toward the implied aggregate and repeat until
+markets approximately clear.
+
+We allow 60 periods following elimination, so $T=60$ for immediate
+reform and $T=81$ for anticipated reform. In the benchmark the maximum
+relative discrepancy in capital or labor is below $.05\%$ in both
+experiments. Terminal capital is within $.03\%$ of its new steady state.
+
+\begin{center}
+    \includegraphics[width=.77\linewidth]{../output/transitions/benchmark_path.pdf}\\
+    \small Immediate elimination. The dashed lines give the new steady state.
+\end{center}
+
+On impact, labor rises from $.3432$ to $.3735$. Since the capital stock
+cannot adjust immediately, capital per unit of effective labor falls.
+Consequently, the wage initially falls from $1.4548$ to $1.4114$ and
+the interest rate rises from $2.36\%$ to $2.82\%$. Both movements are
+the reverse of what we find comparing steady states. As households
+accumulate assets, capital reaches $4.1039$ in year 10 and $4.4337$ in
+year 20. Wages rise and the interest rate falls.
+
+\clearpage
+\subsection*{Anticipated Reform}
+
+\begin{center}
+    \includegraphics[width=.76\linewidth]{../output/transitions/anticipated_path.pdf}\\
+    \small Elimination announced at $t=0$ and implemented at $t=21$.
+\end{center}
+
+Workers who expect to receive only part of their pensions begin saving
+before the tax is eliminated. By $t=20$, aggregate capital has risen
+to $3.9873$ even though $\theta_t=.11$ throughout this period.
+Since the payroll tax base increases, benefits actually rise from
+$.2251$ in the initial steady state to $.2441$ in year 20.
+
+When the tax is removed, labor increases from $.3536$ to $.3717$.
+As in the immediate reform, the wage falls and the interest rate rises
+on impact. The wage falls only to $1.5078$, however, since households
+have already accumulated much of the additional capital. Both reforms
+converge to the same stationary equilibrium.
+
+\subsection*{Welfare Along the Transition}
+
+Let $V_0^{SS}(a,z,j)$ denote remaining lifetime utility if Social
+Security is retained and $V_0(a,z,j)$ the corresponding value under
+the reform. We compute the factor by which consumption under the
+original policy would have to be multiplied at every remaining age,
+holding leisure fixed, to make the agent indifferent. Since utility
+is homogeneous of degree $\gamma(1-\sigma)$ in consumption, we have
+\[
+    EV(a,z,j)
+    =\left(\frac{V_0(a,z,j)}{V_0^{SS}(a,z,j)}\right)^{
+       1/[\gamma(1-\sigma)]}.
+\]
+We first compute this quantity for each household and then aggregate
+using the initial distribution. The contribution of age $j$ and the
+mean percentage gain conditional on age are, respectively,
+\[
+    EV_j=\sum_{a,z}EV(a,z,j)F_0(a,z,j),\qquad
+    g_j=100\left(\frac{EV_j}{\mu_j}-1\right).
+\]
+Dividing by $\mu_j$ allows us to compare gains across cohorts of
+different sizes.
+
+\clearpage
+\begin{center}
+    \begin{minipage}{.49\textwidth}\centering
+    \textbf{Immediate reform}\\
+    \includegraphics[width=\linewidth]{../output/transitions/benchmark_welfare.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}{.49\textwidth}\centering
+    \textbf{Anticipated reform}\\
+    \includegraphics[width=\linewidth]{../output/transitions/anticipated_welfare.pdf}
+    \end{minipage}\\
+    \small Population-weighted consumption equivalents and mean gains by model age.
+\end{center}
+
+Under immediate elimination, only households of model ages 1 through 6
+can gain. Average gains are positive through age 5.
+At age 6, $73.88\%$ gain, yet the mean gain is $-.62\%$ because the
+losses of the remaining agents are sufficiently large. Young workers
+benefit from many years of untaxed labor income and have time to save
+for retirement.
+
+Retirees have no labor income. Those with zero assets lose their only
+source of consumption when benefits are eliminated. In the benchmark
+this group accounts for $9.70\%$ of the initial population. With
+$\sigma=2$, their value is $-\infty$, so aggregate remaining lifetime
+utility at the date of repeal is also $-\infty$. Their consumption
+equivalent is zero by taking the limit, corresponding to a $100\%$
+loss. We include these households in the averages.
+
+\subsection*{Support for Social Security}
+
+We measure support for elimination by the initial population share
+for which $V_0(a,z,j)>V_0^{SS}(a,z,j)$.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Experiment & Support for elimination & Mean gain \\
+\midrule
+Benchmark & $10.01\%$ & $-27.76\%$\\
+No idiosyncratic risk & $34.76\%$ & $-10.66\%$\\
+Exogenous labor & $6.51\%$ & $-27.13\%$\\
+Benchmark, elimination in year 21 & $24.95\%$ & $-9.70\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Fixing labor supply lowers support for repeal by 3.50 percentage
+points. Removing idiosyncratic risk raises support, consistent with
+a smaller insurance benefit. The latter comparison is approximate
+since the steady-state market gaps in the no-risk economy are about
+$.65\%$.
+
+Delaying elimination changes who gains. Support now comes from model
+ages 45 through 66. Current retirees receive benefits for the rest of
+their lives and benefit from the larger payroll tax base. In contrast,
+a newborn at the announcement pays taxes for 21 years and receives no
+pension. The mean gain for newborns falls from $3.12\%$ under
+immediate elimination to $-5.38\%$ under delayed elimination.
 
 \end{document}
